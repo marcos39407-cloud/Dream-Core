@@ -55,3 +55,25 @@ Use só imagens e vídeos que você criou ou que tenham licença livre (ex.: Uns
 - **Aba do navegador:** o título correto volta ao retornar para a aba (antes virava sempre "Antessala").
 - **Movimento reduzido:** as cenas não ficam mais em branco ao redimensionar a janela.
 - **Celular:** o granulado animado fica parado, para poupar bateria.
+
+## Novidades (v3)
+
+- **Visual pastel** (lilás, azul e rosa) com névoa suave, brilhos flutuando e cartões de vidro.
+- **Fitas VHS:** cada fita é um cassete com etiqueta, e o vídeo abre num "televisor" com `PLAY`, relógio, data, `SP`, ruído e faixa de rastreio.
+- **Controles de som** novos: botões de vidro, equalizador animado quando a música toca e volume com gradiente.
+- **Imagens ligadas às descrições:** Corredor sem fim, A piscina às três da tarde, Lua baixa demais, O poste que ainda funciona (galeria), Escola em férias e Hotel do lago (lugares).
+- **Vídeos nas fitas** (`assets/video/`): `fita-shopping`, `fita-festa`, `fita-estrada` e `fita-quarto`. Eles foram gerados a partir das imagens, com efeito de fita, e servem de provisório. Para usar vídeos reais ou de IA, coloque o `.mp4` na mesma pasta com o **mesmo nome** (e, se quiser, um `.jpg` de capa com o mesmo nome). Para fita nova: copie um item `cat:'videos'` em `content.js` com `src` e `poster`.
+
+## Segredos (spoilers!)
+
+Há 5 salas escondidas. O rodapé mostra o progresso (ex.: `2/5 salas`). Ao achar todas, a porta da página inicial passa a brilhar rosa.
+
+1. **O quarto:** digitar `acordar` em qualquer página, ou clicar 3 vezes no rodapé.
+2. **O espelho** (`#/sala/espelho`): digitar `espelho`. A pista está no quarto.
+3. **Sala das estrelas:** de tempos em tempos uma estrela cai pela tela. Pegue 5 (a contagem fica salva).
+4. **Fita 00:** em uma fita aberta, clicar 5 vezes no relógio (canto superior direito).
+5. **Subsolo:** código antigo na página inicial: ↑ ↑ ↓ ↓ ← → ← → B A.
+
+Pequenos segredos: clicar 5 vezes na logo, clicar 3 vezes no título da página inicial, ficar 1 minuto parado, abrir o console do navegador, visitar às 3 da manhã.
+
+Para criar uma sala nova, adicione um objeto na lista `SECRETS` de `content.js` (o endereço é `#/sala/id`) e escolha um gatilho em `script.js`.

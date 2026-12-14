@@ -138,11 +138,15 @@ function hover(c, s){ // cartões animam só com o cursor em cima
 }
 
 /* ---------- 3) PÁGINAS ---------- */
-const media = i => i.src
-  ? (i.cat === 'videos' ? `<video src="${i.src}" controls playsinline preload="metadata"></video>` : `<img src="${i.src}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`)
+const fmt = s => { s |= 0; return [s / 3600 | 0, s / 60 % 60 | 0, s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
+const stamp = i => `${MES[i.seed % 12]} ${String(i.seed * 7 % 28 + 1).padStart(2, '0')} ${1993 + i.seed % 9}`;
+const IMG = i => `<img src="${i.cat === 'videos' ? i.poster : i.src}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
+const media = (i, list) => i.src
+  ? (i.cat !== 'videos' || (list && i.poster) ? IMG(i) : `<video src="${i.src}" ${i.poster ? `poster="${i.poster}"` : ''} controls playsinline loop preload="metadata"></video>`)
   : '<canvas aria-hidden="true"></canvas>';
-const tag = i => i.cat === 'videos' ? '<span class="tag">▶ PLAY</span>' : '';
-const card = i => `<a class="card ${i.cat === 'videos' ? 'vhs' : ''}" href="#/item/${i.id}"><div class="frame">${media(i)}${tag(i)}</div><div class="cap"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></div></a>`;
+const tag = i => i.cat === 'videos' ? `<span class="osd play">▶ PLAY</span><span class="osd tc" data-tc>00:00:00</span><span class="osd date">${stamp(i)}</span><span class="osd sp">SP</span><i class="track" aria-hidden="true"></i>` : '';
+const card = i => `<a class="card ${i.cat === 'videos' ? 'vhs' : ''}" href="#/item/${i.id}"><div class="frame">${media(i, true)}${tag(i)}</div><div class="cap"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></div></a>`;
 const place = i => `<article class="place"><a class="frame" href="#/item/${i.id}" aria-label="${esc(i.title)}">${media(i)}</a><div><h3>${esc(i.title)}</h3><p>${esc(i.text.split('\n')[0])}</p><a class="more" href="#/item/${i.id}">Visitar este lugar</a></div></article>`;
 
 function fill(sel, cat, tpl){
@@ -166,11 +170,12 @@ function detail(id){
   document.title = i.title + ' · Antessala';
 }
 
-const VIEWS = ['home', 'galeria', 'videos', 'lugares', 'item', 'quarto'];
+const VIEWS = ['home', 'galeria', 'videos', 'lugares', 'item', 'quarto', 'sala'];
 function quarto(){
+  found('quarto');
   let n = 1; try{ n = +localStorage.getItem('as_v') || 1; }catch(e){}
   const m = HOUR < 5 ? 'São altas horas. Foi você quem deixou a luz acesa.' : HOUR < 12 ? 'É de manhã, mas a janela mostra o fim de tarde.' : HOUR < 18 ? 'A tarde nunca termina neste cômodo.' : 'A noite aqui é mais clara do que lá fora.';
-  $('#quarto').innerHTML = `<div class="detail"><h2>O quarto</h2><p class="sub">Você encontrou o que não estava no menu.</p><div class="frame"><canvas aria-hidden="true"></canvas></div><p>${m}</p><p>Esta é a sua visita número ${n}. A cama está arrumada do jeito que você deixou, e você não lembra de ter deixado.</p><p><a class="more" href="#/">Acordar</a></p></div>`;
+  $('#quarto').innerHTML = `<div class="detail"><h2>O quarto</h2><p class="sub">Você encontrou o que não estava no menu.</p><div class="frame"><canvas aria-hidden="true"></canvas></div><p>${m}</p><p>Esta é a sua visita número ${n}. A cama está arrumada do jeito que você deixou, e você não lembra de ter deixado.</p><p>No canto há um espelho. Ele só responde ao nome que tem.</p><p><a class="more" href="#/">Acordar</a></p></div>`;
   const c = $('#quarto canvas'), s = { kind:'window', seed:9, sky:SKY.ocaso, gnd:'#6f6aa8' };
   size(c); c._s = s; loop(c, s); document.title = 'O quarto · Antessala';
 }
@@ -188,6 +193,7 @@ function show(name, arg){
   if(v === 'lugares') fill('#placeList', 'lugares', place);
   if(v === 'item') detail(arg);
   if(v === 'quarto') quarto();
+  if(v === 'sala') sala(arg);
   $$('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.n === (v === 'item' ? (ITEMS.find(i => i.id === arg) || {}).cat : v)));
   $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
   scrollTo(0, 0); $('#main').focus({ preventScroll:true });
@@ -268,11 +274,72 @@ addEventListener('keydown', e => { // ← → navegam entre itens
   if(e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,video') || $('#item').hidden) return;
   const a = $$('.pn a'); if(e.key === 'ArrowLeft' && a[0]) location.hash = a[0].getAttribute('href'); if(e.key === 'ArrowRight' && a[1]) location.hash = a[1].getAttribute('href');
 });
-let buf = ''; addEventListener('keydown', e => { if(e.key.length === 1){ buf = (buf + e.key.toLowerCase()).slice(-7); if(buf === 'acordar') location.hash = '#/quarto'; } });
+let buf = ''; addEventListener('keydown', e => { if(e.key.length === 1){ buf = (buf + e.key.toLowerCase()).slice(-12); if(buf.endsWith('acordar')) location.hash = '#/quarto'; if(buf.endsWith('espelho')) location.hash = '#/sala/espelho'; } });
 let fc = 0; $('footer').onclick = () => { if(++fc >= 3){ fc = 0; location.hash = '#/quarto'; } };
 (function glitch(){ setTimeout(() => {
   const h = $('h1'); if(!$('#home').hidden && !RM){ const o = h.textContent; h.textContent = 'Você nunca saiu daqui.'; setTimeout(() => { h.textContent = o; }, 180); }
   glitch(); }, 15000 + Math.random() * 20000); })();
 const gl = $('#glow');
 addEventListener('pointermove', e => { if(e.pointerType === 'mouse'){ gl.style.opacity = 1; gl.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; } });
+
+/* ---------- 5) v3: salas escondidas, segredos, brilhos ---------- */
+const TOTAL = SECRETS.length + 1; // + o quarto
+function foundList(){ try{ return JSON.parse(localStorage.getItem('as_r')) || []; }catch(e){ return []; } }
+function tally(){ const n = foundList().length; $('#found').textContent = n ? `· ${n}/${TOTAL} salas` : ''; document.body.classList.toggle('completo', n >= TOTAL); }
+let tt; function toast(m){ const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 3800); }
+function found(id){
+  const L = foundList();
+  if(!L.includes(id)){ L.push(id); try{ localStorage.setItem('as_r', JSON.stringify(L)); }catch(e){} toast(L.length >= TOTAL ? 'Todas as salas encontradas. A porta está acesa só para você.' : `Sala escondida encontrada (${L.length}/${TOTAL})`); }
+  tally(); return L.length;
+}
+function sala(id){
+  const r = SECRETS.find(v => v.id === id); if(!r){ location.hash = '#/'; return; }
+  const n = found(id);
+  $('#sala').innerHTML = `<div class="detail"><h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}</p><div class="frame"><canvas aria-hidden="true"></canvas></div>${r.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}${n >= TOTAL ? '<p class="gold">Você encontrou todas as salas. Agora a porta da página inicial brilha só para você.</p>' : ''}<p><a class="more" href="#/">Acordar</a></p></div>`;
+  const c = $('#sala canvas'); size(c); c._s = r; loop(c, r); document.title = r.title + ' · Antessala';
+}
+tally();
+if(HOUR === 3) $('#fmsg').textContent = 'São três da manhã. Não olhe para a porta.';
+
+// relógio das fitas (acompanha o vídeo quando existe)
+const T0 = Date.now();
+setInterval(() => $$('[data-tc]').forEach(el => { const v = $('video', el.parentNode); el.textContent = fmt(v ? v.currentTime : (Date.now() - T0) / 1000); }), 500);
+
+// segredos
+let tcn = 0; document.addEventListener('click', e => { if(e.target.closest('#item [data-tc]') && ++tcn >= 5){ tcn = 0; location.hash = '#/sala/fita-zero'; } });
+const KON = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let kp = 0;
+addEventListener('keydown', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; kp = k === KON[kp] ? kp + 1 : (k === KON[0] ? 1 : 0); if(kp === KON.length){ kp = 0; location.hash = '#/sala/subsolo'; } });
+let bc = 0, bt; $('.brand').addEventListener('click', () => { clearTimeout(bt); bt = setTimeout(() => { bc = 0; }, 2500); if(++bc >= 5){ bc = 0; document.body.classList.add('dreamy'); toast('Tudo bem. Você pode ficar.'); setTimeout(() => document.body.classList.remove('dreamy'), 7000); } });
+let hc = 0; $('h1').addEventListener('click', e => { if(++hc >= 3){ hc = 0; const h = e.currentTarget, o = h.textContent; h.textContent = 'Eu também estive aqui.'; setTimeout(() => { h.textContent = o; }, 1800); } });
+let idle; const wake = () => { clearTimeout(idle); idle = setTimeout(() => toast('Ainda está aí? A luz continua acesa.'), 60000); };
+['pointermove', 'keydown', 'scroll', 'click'].forEach(t => addEventListener(t, wake, { passive:true })); wake();
+console.log('%cAntessala', 'font:italic 28px Georgia;color:#f7bfd9', 'Você abriu o console. Existe uma palavra que acorda quem dorme aqui.');
+
+// estrelas cadentes: pegue 5 para abrir uma sala
+function fallingStar(){
+  const el = document.createElement('button'); el.className = 'fstar'; el.textContent = '✦'; el.setAttribute('aria-label', 'Uma estrela caiu. Pegar');
+  el.style.left = (8 + Math.random() * 84) + 'vw';
+  el.onclick = () => {
+    el.remove(); sfx(); let n = 0; try{ n = (+localStorage.getItem('as_s') || 0) + 1; localStorage.setItem('as_s', n >= 5 ? 0 : n); }catch(e){ n = 1; }
+    if(n >= 5) location.hash = '#/sala/estrelas'; else toast(`Você pegou uma estrela (${n}/5)`);
+  };
+  document.body.appendChild(el); setTimeout(() => el.remove(), 13000);
+}
+(function sched(first){ setTimeout(() => { if(!document.hidden) fallingStar(); sched(); }, first ? 9000 + Math.random() * 6000 : 22000 + Math.random() * 30000); })(true);
+
+// brilhos flutuando pela tela
+(function sparkles(){
+  const c = $('#stars'); if(RM){ c.remove(); return; }
+  const x = c.getContext('2d'), N = matchMedia('(hover:none)').matches ? 22 : 46, COL = ['#ffffff', '#f7bfd9', '#cdb8f5', '#a9cdf7'];
+  let W, H; const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+  const mk = fresh => ({ x:Math.random() * W, y:fresh ? Math.random() * H : H + 10, r:1 + Math.random() * 2.4, v:.1 + Math.random() * .35, p:Math.random() * 6.3, s:.6 + Math.random() * 1.4, c:COL[Math.random() * 4 | 0] });
+  const P = Array.from({ length:N }, () => mk(true));
+  const star = (px, py, r) => { x.beginPath(); x.moveTo(px, py - r * 2.4); x.quadraticCurveTo(px, py, px + r * 2.4, py); x.quadraticCurveTo(px, py, px, py + r * 2.4); x.quadraticCurveTo(px, py, px - r * 2.4, py); x.quadraticCurveTo(px, py, px, py - r * 2.4); x.fill(); };
+  (function f(t){
+    x.clearRect(0, 0, W, H);
+    if(!document.hidden) P.forEach((q, i) => { q.y -= q.v; q.x += Math.sin(t / 2000 + q.p) * .15; if(q.y < -10) P[i] = mk(); x.globalAlpha = .25 + .55 * Math.abs(Math.sin(t / 1000 * q.s + q.p)); x.fillStyle = q.c; x.shadowColor = q.c; x.shadowBlur = 8; star(q.x, q.y, q.r); });
+    requestAnimationFrame(f);
+  })(0);
+})();
+
 route(true);
