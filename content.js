@@ -52,5 +52,17 @@ const ITEMS = [
   { id:'sala-espera', cat:'lugares', title:'Sala de espera', sub:'Sua senha é a próxima', kind:'window', seed:144, sky:SKY.bruma, gnd:'#cbd3f0',
     text:'Cadeiras azuis, revistas de anos que não aconteceram e uma planta artificial regada com cuidado.\nO painel pisca o seu número, mas nenhuma porta se abre.' },
   { id:'jardim-baloes', cat:'lugares', title:'Jardim de balões', sub:'Um parque de diversões depois do horário', kind:'balloons', seed:155, sky:SKY.dia, gnd:'#a7d0c6',
-    text:'Carrossel parado, algodão-doce em plástico e balões presos a nada.\nO portão está aberto. Ele sempre esteve.' }
+    text:'Carrossel parado, algodão-doce em plástico e balões presos a nada.\nO portão está aberto. Ele sempre esteve.' },
+  { id:'rua-noite', cat:'galeria', title:'Rua depois do turno', sub:'Os postes acendem sozinhos', src:'assets/images/rua-noite.jpg',
+    text:'O expediente acabou faz horas, mas os sinais ainda trocam de cor para ninguém.\nAlguns prédios têm uma janela acesa. Nenhuma delas é a sua.' },
+  { id:'quarto-estrelas', cat:'galeria', title:'Quarto sem teto', sub:'O céu entra sem pedir licença', src:'assets/images/quarto-estrelas.jpg',
+    text:'Azulejos até onde a vista alcança, uma cama feita e um abajur que não esquenta.\nPelo buraco no teto dá para contar as estrelas. Elas são sempre as mesmas, e sempre mais perto.' },
+  { id:'escadaria-baloes', cat:'galeria', title:'Escadaria de balões', sub:'Ninguém lembra quem encheu', src:'assets/images/escadaria-baloes.jpg',
+    text:'O relógio da parede parou na hora da festa. Os balões ocupam o andar inteiro, até o corrimão.\nSe você descer, eles se afastam só o bastante para abrir caminho.' },
+  { id:'campo-lua', cat:'galeria', title:'Lua no campo vazio', sub:'Ela nasce devagar para não assustar', src:'assets/images/campo-lua.jpg',
+    text:'O capim é curto demais para esconder alguma coisa, e mesmo assim você sente que está sendo observado.\nA lua nunca termina de subir. Fica na metade, esperando você decidir se vai embora.' },
+  { id:'corredor-hotel', cat:'galeria', title:'Corredor do hotel', sub:'Todas as portas sabem o seu nome', src:'assets/images/corredor-hotel.jpg',
+    text:'O tapete vermelho continua além do ponto em que o corredor deveria acabar.\nAs portas de madeira estão fechadas, mas dá para ouvir alguém arrumando um quarto.' },
+  { id:'salao-alagado', cat:'galeria', title:'Salão alagado', sub:'A água lembra de cada azulejo', src:'assets/images/salao-alagado.jpg',
+    text:'Colunas brancas, luz de fim de tarde e um chão que reflete um teto mais alto do que o verdadeiro.\nA água não faz barulho. Só desenha, bem devagar, o caminho que você vai fazer.' }
 ];
