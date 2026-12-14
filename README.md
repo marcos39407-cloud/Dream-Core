@@ -46,3 +46,12 @@ Use só imagens e vídeos que você criou ou que tenham licença livre (ex.: Uns
 - **Cenas novas:** `window` (janela com cortina) e `balloons` (balões). Use no campo `kind` de um item.
 - **Céu da página inicial** muda com a hora do dia, e a contagem de visitas fica salva no navegador.
 - **Segredo:** existe uma página escondida. Pistas: uma palavra para digitar e um lugar para clicar três vezes.
+
+## Ajustes (v2.1)
+
+- **Menu mobile corrigido:** o blur da barra ficava no próprio `.bar` e encolhia o menu de tela cheia; agora fica em um `::before`.
+- **Navegação:** cliques rápidos entre páginas não se atropelam mais, e as setas ← → do teclado passam entre os itens.
+- **Segurança do conteúdo:** títulos e textos de `content.js` são escapados, então aspas e `<` não quebram a página.
+- **Aba do navegador:** o título correto volta ao retornar para a aba (antes virava sempre "Antessala").
+- **Movimento reduzido:** as cenas não ficam mais em branco ao redimensionar a janela.
+- **Celular:** o granulado animado fica parado, para poupar bateria.

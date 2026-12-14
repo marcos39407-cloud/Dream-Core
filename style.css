@@ -7,7 +7,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--fog);font:300 1.05rem/1.7 var(--sans);min-height:100vh;overflow-x:hidden}
+body{background:var(--ink);color:var(--fog);font:300 1.05rem/1.7 var(--sans);min-height:100vh;min-height:100svh;overflow-x:hidden}
 a{color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--sky);outline-offset:3px}
@@ -23,7 +23,9 @@ body::after{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;
 
 /* barra */
 .bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;
-  padding:1rem 5vw;background:linear-gradient(rgba(13,15,34,.75),transparent);backdrop-filter:blur(4px)}
+  padding:1rem 5vw}
+/* o blur fica no ::before: backdrop-filter no .bar prendia o menu mobile (position:fixed) dentro da barra */
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,15,34,.75),transparent);backdrop-filter:blur(4px)}
 .brand{font:italic 300 1.7rem var(--serif);text-decoration:none;letter-spacing:.04em}
 .menu,.snd,nav{display:flex;align-items:center}
 .menu{gap:2rem}.snd{gap:.5rem}nav{gap:1.6rem}
@@ -128,3 +130,4 @@ footer{padding:3rem 5vw;text-align:center;font:italic 300 1.1rem var(--serif);op
 @media (hover:none){.glow{display:none}}
 .noite .whisper{color:var(--fog)}
 footer{cursor:default;user-select:none}
+@media (hover:none){body::before{animation:none}} /* granulado parado no celular: mais leve */

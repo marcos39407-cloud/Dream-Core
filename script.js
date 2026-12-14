@@ -5,6 +5,7 @@
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- 2) CENAS ---------- */
@@ -138,11 +139,11 @@ function hover(c, s){ // cartões animam só com o cursor em cima
 
 /* ---------- 3) PÁGINAS ---------- */
 const media = i => i.src
-  ? (i.cat === 'videos' ? `<video src="${i.src}" controls playsinline preload="metadata"></video>` : `<img src="${i.src}" alt="${i.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`)
+  ? (i.cat === 'videos' ? `<video src="${i.src}" controls playsinline preload="metadata"></video>` : `<img src="${i.src}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`)
   : '<canvas aria-hidden="true"></canvas>';
 const tag = i => i.cat === 'videos' ? '<span class="tag">▶ PLAY</span>' : '';
-const card = i => `<a class="card ${i.cat === 'videos' ? 'vhs' : ''}" href="#/item/${i.id}"><div class="frame">${media(i)}${tag(i)}</div><div class="cap"><b>${i.title}</b><small>${i.sub}</small></div></a>`;
-const place = i => `<article class="place"><a class="frame" href="#/item/${i.id}" aria-label="${i.title}">${media(i)}</a><div><h3>${i.title}</h3><p>${i.text.split('\n')[0]}</p><a class="more" href="#/item/${i.id}">Visitar este lugar</a></div></article>`;
+const card = i => `<a class="card ${i.cat === 'videos' ? 'vhs' : ''}" href="#/item/${i.id}"><div class="frame">${media(i)}${tag(i)}</div><div class="cap"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></div></a>`;
+const place = i => `<article class="place"><a class="frame" href="#/item/${i.id}" aria-label="${esc(i.title)}">${media(i)}</a><div><h3>${esc(i.title)}</h3><p>${esc(i.text.split('\n')[0])}</p><a class="more" href="#/item/${i.id}">Visitar este lugar</a></div></article>`;
 
 function fill(sel, cat, tpl){
   const el = $(sel), L = ITEMS.filter(i => i.cat === cat);
@@ -159,8 +160,8 @@ function detail(id){
   const p = L[(k + L.length - 1) % L.length], n = L[(k + 1) % L.length];
   $('#item').innerHTML = `<div class="detail"><a class="back" href="#/${i.cat}">Voltar</a>
     <div class="frame ${i.cat === 'videos' ? 'vhs' : ''}">${media(i)}${tag(i)}</div>
-    <h2>${i.title}</h2><p class="sub">${i.sub}</p>${i.text.split('\n').map(t => `<p>${t}</p>`).join('')}
-    <nav class="pn" aria-label="Outros"><a href="#/item/${p.id}">Anterior: ${p.title}</a><a href="#/item/${n.id}">Próximo: ${n.title}</a></nav></div>`;
+    <h2>${esc(i.title)}</h2><p class="sub">${esc(i.sub)}</p>${i.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}
+    <nav class="pn" aria-label="Outros"><a href="#/item/${p.id}">Anterior: ${esc(p.title)}</a><a href="#/item/${n.id}">Próximo: ${esc(n.title)}</a></nav></div>`;
   const c = $('#item canvas'); if(c){ size(c); c._s = i; loop(c, i); }
   document.title = i.title + ' · Antessala';
 }
@@ -192,15 +193,16 @@ function show(name, arg){
   scrollTo(0, 0); $('#main').focus({ preventScroll:true });
 }
 
+let rt;
 function route(first){
   const [n, a] = location.hash.replace(/^#\/?/, '').split('/');
   const swap = () => { show(n || 'home', a); $('#main').classList.remove('out'); };
-  if(first || RM){ swap(); return; }
-  $('#main').classList.add('out'); setTimeout(swap, 420); sfx();
+  if(first || RM){ clearTimeout(rt); swap(); return; }
+  $('#main').classList.add('out'); clearTimeout(rt); rt = setTimeout(swap, 420); sfx();
 }
 addEventListener('hashchange', () => route());
 
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => $$('canvas').forEach(c => { if(c._s && c.offsetParent){ size(c); if(!c.closest('#home,#item,#quarto')) draw(c, c._s, 0); } }), 150); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => $$('canvas').forEach(c => { if(c._s && c.offsetParent){ size(c); draw(c, c._s, 0); } }), 150); });
 
 $('#burger').onclick = e => {
   const o = $('#menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o);
@@ -213,7 +215,8 @@ const WHISPERS = ['A luz do corredor está acesa de novo.', 'Alguém deixou a po
   el.style.opacity = 1;
   setTimeout(() => { el.style.opacity = 0; setTimeout(() => whisper(i + 1), 1500); }, 5500);
 })();
-document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Ainda está aí?' : 'Antessala'; });
+let realTitle = document.title;
+document.addEventListener('visibilitychange', () => { if(document.hidden){ realTitle = document.title; document.title = 'Ainda está aí?'; } else document.title = realTitle; });
 
 /* ---------- 4) ÁUDIO (gerado no navegador, sem arquivos) ----------
    Para música própria, coloque um .mp3 em assets/audio/ e troque pad() por
@@ -261,6 +264,10 @@ $('#vol').oninput = e => { vol = +e.target.value; level(); };
 
 addEventListener('keydown', e => { if(e.key === 'Escape'){ $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
 try{ localStorage.setItem('as_v', (+localStorage.getItem('as_v') || 0) + 1); }catch(e){}
+addEventListener('keydown', e => { // ← → navegam entre itens
+  if(e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,video') || $('#item').hidden) return;
+  const a = $$('.pn a'); if(e.key === 'ArrowLeft' && a[0]) location.hash = a[0].getAttribute('href'); if(e.key === 'ArrowRight' && a[1]) location.hash = a[1].getAttribute('href');
+});
 let buf = ''; addEventListener('keydown', e => { if(e.key.length === 1){ buf = (buf + e.key.toLowerCase()).slice(-7); if(buf === 'acordar') location.hash = '#/quarto'; } });
 let fc = 0; $('footer').onclick = () => { if(++fc >= 3){ fc = 0; location.hash = '#/quarto'; } };
 (function glitch(){ setTimeout(() => {
