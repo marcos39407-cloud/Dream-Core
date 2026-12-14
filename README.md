@@ -8,7 +8,8 @@ Site Dreamcore / Weirdcore em HTML, CSS e JavaScript puros. Sem servidor, sem ba
 antessala/
 ├── index.html      páginas e menu
 ├── style.css       visual (cores e fontes no topo)
-├── script.js       conteúdo, cenas, navegação e áudio
+├── content.js      lista de itens (edite aqui para adicionar conteúdo)
+├── script.js       cenas, navegação e áudio
 ├── .nojekyll       evita processamento do Jekyll no GitHub Pages
 └── assets/
     ├── images/     suas imagens (.jpg, .webp)
@@ -31,10 +32,17 @@ Para atualizar, envie os arquivos alterados da mesma forma; o site republica soz
 
 ## Como editar
 
-- **Novo item:** em `script.js`, copie um objeto da lista `ITEMS` e mude `id` (único, sem espaços), `cat`, `title`, `sub`, `text`.
+- **Novo item:** em `content.js`, copie um objeto da lista `ITEMS` e mude `id` (único, sem espaços), `cat`, `title`, `sub`, `text`.
 - **Imagem real:** coloque o arquivo em `assets/images/` e adicione `src:'assets/images/foto.jpg'` ao item.
 - **Vídeo real:** coloque o `.mp4` em `assets/video/` e adicione `src:'assets/video/fita.mp4'` ao item de `cat:'videos'`.
 - **Cores e fontes:** variáveis `:root` no início de `style.css`.
 - **Frases da página inicial:** lista `WHISPERS` em `script.js`.
 
 Use só imagens e vídeos que você criou ou que tenham licença livre (ex.: Unsplash, Pexels, Wikimedia Commons).
+
+## Novidades (v2)
+
+- **Música própria:** coloque um arquivo chamado `ambiente.mp3` em `assets/audio/`. Se ele existir no site publicado, o botão Música toca esse arquivo (com o volume do controle). Sem ele, toca o som gerado.
+- **Cenas novas:** `window` (janela com cortina) e `balloons` (balões). Use no campo `kind` de um item.
+- **Céu da página inicial** muda com a hora do dia, e a contagem de visitas fica salva no navegador.
+- **Segredo:** existe uma página escondida. Pistas: uma palavra para digitar e um lugar para clicar três vezes.

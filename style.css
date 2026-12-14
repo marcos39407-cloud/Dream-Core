@@ -37,6 +37,7 @@ input[type=range]{width:80px;accent-color:var(--rose)}
 .burger{display:none}
 
 /* transição entre páginas: "acordar" */
+main:focus{outline:none}
 main{transition:opacity .42s,filter .42s}
 main.out{opacity:0;filter:blur(14px) brightness(1.7)}
 
@@ -120,3 +121,10 @@ footer{padding:3rem 5vw;text-align:center;font:italic 300 1.1rem var(--serif);op
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* v2: brilho do cursor, céu noturno, rodapé secreto */
+.glow{position:fixed;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;pointer-events:none;z-index:48;
+  background:radial-gradient(rgba(242,184,208,.22),transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+@media (hover:none){.glow{display:none}}
+.noite .whisper{color:var(--fog)}
+footer{cursor:default;user-select:none}

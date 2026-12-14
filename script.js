@@ -1,53 +1,11 @@
 'use strict';
 /* ===== ANTESSALA · script =====
-   1) CONTEÚDO  2) CENAS (desenhadas em canvas)  3) PÁGINAS  4) ÁUDIO
-   Para adicionar conteúdo, edite só a lista ITEMS. */
+   O conteúdo (lista ITEMS) fica em content.js.
+   Aqui: 2) CENAS (canvas)  3) PÁGINAS  4) ÁUDIO */
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- 1) CONTEÚDO ----------
-   cat: 'galeria' | 'videos' | 'lugares'
-   kind: hall | pool | stairs | moon | field | door
-   Para usar imagem/vídeo reais: src:'assets/images/foto.jpg' (galeria/lugares)
-   ou src:'assets/video/fita.mp4' (videos). Sem src, a cena é desenhada. */
-const SKY = {
-  dia:   ['#bcd4f5', '#f7d5e8', '#8d9bd6'],
-  bruma: ['#eef0fb', '#cfe0ff', '#f2b8d0'],
-  ocaso: ['#2a2650', '#8f7fc4', '#f2b8d0'],
-  noite: ['#0d0f22', '#2a2650', '#6f8fc9']
-};
-const ITEMS = [
-  { id:'corredor-azul', cat:'galeria', title:'Corredor sem fim', sub:'Luzes acesas, ninguém em casa', kind:'hall', seed:3, sky:SKY.bruma, gnd:'#a9b9e6',
-    text:'As luzes funcionam, o carpete está limpo e há portas dos dois lados. Nenhuma delas tem número.\nVocê caminha o que parecem minutos e o fundo do corredor continua do mesmo tamanho.' },
-  { id:'piscina-vazia', cat:'galeria', title:'A piscina às três da tarde', sub:'A água parada lembra de alguém', kind:'pool', seed:8, sky:SKY.dia, gnd:'#9fd0e8',
-    text:'Azulejos brancos, arcos baixos, um eco de risada que vem de outro andar.\nA água nunca balança, mas há uma marca de pé molhado na borda.' },
-  { id:'escada-ceu', cat:'galeria', title:'Escada para o céu errado', sub:'Todos os degraus levam para cima', kind:'stairs', seed:12, sky:SKY.ocaso, gnd:'#2a2650',
-    text:'A escada não está presa a nada. No topo, uma luz branca que não esquenta.\nQuem sobe diz que já ouviu o próprio nome, uma vez, em voz de criança.' },
-  { id:'lua-baixa', cat:'galeria', title:'Lua baixa demais', sub:'Ela chegou mais perto enquanto você dormia', kind:'moon', seed:5, sky:SKY.noite, gnd:'#1b2150',
-    text:'O lago reflete uma lua maior do que a do céu. Os dois nunca combinam.\nÉ melhor não conferir qual das duas é a verdadeira.' },
-  { id:'poste-ligado', cat:'galeria', title:'O poste que ainda funciona', sub:'Um campo inteiro esperando uma carona', kind:'field', seed:21, sky:SKY.dia, gnd:'#8aa0d6',
-    text:'Capim na altura do joelho, vento morno e um único poste aceso em pleno dia.\nAlguém combinou de te buscar aqui. Você só não lembra quem.' },
-  { id:'porta-horizonte', cat:'galeria', title:'Porta no horizonte', sub:'Entreaberta há muito tempo', kind:'door', seed:30, sky:SKY.bruma, gnd:'#c6b4e0',
-    text:'Uma porta sozinha, longe, com luz saindo pela fresta.\nQuanto mais você anda, mais ela parece uma lembrança do que uma porta.' },
-
-  { id:'fita-shopping', cat:'videos', title:'Fita 01: Shopping às 6h', sub:'Sem som, sem funcionários', kind:'hall', seed:41, sky:SKY.dia, gnd:'#c9b6e4',
-    text:'Corredores de loja com a música desligada e as vitrines acesas. Alguém esqueceu a câmera ligada no balcão da praça de alimentação.\nPara usar um vídeo real, coloque o arquivo em assets/video/ e adicione src neste item.' },
-  { id:'fita-festa', cat:'videos', title:'Fita 02: A festa acabou', sub:'Balões ainda no teto', kind:'pool', seed:52, sky:SKY.bruma, gnd:'#f0c3dc',
-    text:'Uma sala de festa depois do último convidado. Os balões descem devagar, um por hora.\nA fita termina quando alguém, fora do quadro, diz "pode apagar".' },
-  { id:'fita-estrada', cat:'videos', title:'Fita 03: Estrada sem nome', sub:'Dirigir devagar, janelas abertas', kind:'field', seed:63, sky:SKY.ocaso, gnd:'#4a4690',
-    text:'O entardecer dura mais do que deveria. A estrada tem faixas pintadas para um carro que ninguém dirige.\nO rádio chia uma música que você conhece, mas não sabe de onde.' },
-
-  { id:'casa-vovo', cat:'lugares', title:'A casa que você lembra', sub:'Nunca visitou, conhece cada cômodo', kind:'door', seed:71, sky:SKY.ocaso, gnd:'#7d6aa8',
-    text:'Cheiro de bolo e janelas fechadas. O sofá fica onde você sabia que ficaria.\nNa cozinha, um calendário parado num dia de verão de 1998.' },
-  { id:'escola-verao', cat:'lugares', title:'Escola em férias', sub:'Os corredores guardam o barulho', kind:'hall', seed:82, sky:SKY.dia, gnd:'#b5c6ee',
-    text:'Armários abertos, giz no quadro, a quadra com a luz de fim de tarde.\nO sinal toca e ninguém aparece. Só os sapatos de alguém, alinhados na porta.' },
-  { id:'aeroporto', cat:'lugares', title:'Aeroporto sem voos', sub:'O painel mostra horários impossíveis', kind:'stairs', seed:93, sky:SKY.bruma, gnd:'#cfd8f5',
-    text:'Esteiras rolando sem malas e portões numerados até um número que não existe.\nO alto-falante pede, com muita calma, que você não se preocupe.' },
-  { id:'lago-hotel', cat:'lugares', title:'Hotel do lago', sub:'Reserva em seu nome, desde sempre', kind:'moon', seed:104, sky:SKY.noite, gnd:'#1f2a62',
-    text:'O saguão tem poltronas de veludo e um aquário sem peixes. A chave já está no balcão.\nO quarto dá para o lago, e o lago dá para o céu invertido.' }
-];
 
 /* ---------- 2) CENAS ---------- */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -120,6 +78,30 @@ function draw(c, s, t = 0){
         x.fillStyle = 'rgba(255,250,240,.35)'; x.fillRect(mx - ww / 2 + wv, y, ww, (h - hz) / 44);
       }
     },
+    window(){
+      x.fillStyle = s.gnd; x.fillRect(0, 0, w, h);
+      const fw = w * .42, fh = h * .6, fx = (w - fw) / 2, fy = h * .12;
+      x.save(); x.beginPath(); x.rect(fx, fy, fw, fh); x.clip();
+      const g2 = x.createLinearGradient(0, fy, 0, fy + fh); g2.addColorStop(0, s.sky[0]); g2.addColorStop(1, s.sky[2]);
+      x.fillStyle = g2; x.fillRect(fx, fy, fw, fh);
+      for(let i = 0; i < 5; i++) glow(x, fx + ((R() + t * 2e-5) % 1) * fw, fy + R() * fh * .6, fw * .3, 'rgba(255,255,255,.6)');
+      x.restore();
+      x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth *= 2; x.strokeRect(fx, fy, fw, fh);
+      x.beginPath(); x.moveTo(w / 2, fy); x.lineTo(w / 2, fy + fh); x.moveTo(fx, fy + fh / 2); x.lineTo(fx + fw, fy + fh / 2); x.stroke();
+      const sw = Math.sin(t * .0009) * w * .02; x.fillStyle = 'rgba(255,255,255,.35)';
+      x.beginPath(); x.moveTo(fx - w * .04, 0); x.lineTo(fx + fw * .3 + sw, 0); x.quadraticCurveTo(fx + fw * .1 + sw, fh * .6, fx + fw * .25 - sw, fy + fh * 1.05); x.lineTo(fx - w * .04, fy + fh * 1.05); x.fill();
+      x.beginPath(); x.moveTo(fx + fw + w * .04, 0); x.lineTo(fx + fw * .7 - sw, 0); x.quadraticCurveTo(fx + fw * .9 - sw, fh * .6, fx + fw * .75 + sw, fy + fh * 1.05); x.lineTo(fx + fw + w * .04, fy + fh * 1.05); x.fill();
+      x.fillStyle = 'rgba(255,250,240,.18)'; x.beginPath(); x.moveTo(fx, fy + fh); x.lineTo(fx + fw, fy + fh); x.lineTo(w * .85, h); x.lineTo(w * .15, h); x.fill();
+    },
+    balloons(){
+      x.fillStyle = s.gnd; x.fillRect(0, hz, w, h - hz);
+      const cols = ['#f2b8d0', '#9fc3e8', '#ffffff', '#d9c8f5'];
+      for(let i = 0; i < 14; i++){
+        const bx = R() * w, by = h * (1.1 - ((R() + t * 1.5e-5 * (.5 + R())) % 1.2)), r = w * (.03 + R() * .03);
+        x.strokeStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.moveTo(bx, by + r * 1.2); x.quadraticCurveTo(bx + Math.sin(t * .001 + i) * r, by + r * 3, bx, by + r * 5); x.stroke();
+        x.fillStyle = cols[i % 4]; x.globalAlpha = .85; x.beginPath(); x.ellipse(bx, by, r, r * 1.2, 0, 0, 7); x.fill(); x.globalAlpha = 1;
+      }
+    },
     door(){
       x.fillStyle = s.gnd; x.fillRect(0, hz, w, h - hz);
       const dw = w * .05, dh = h * .16, m = w / 2;
@@ -130,6 +112,10 @@ function draw(c, s, t = 0){
     }
   };
   K[s.kind]();
+  if(s.dust){ // partículas de poeira no ar
+    x.fillStyle = 'rgba(255,255,255,.7)';
+    for(let i = 0; i < 40; i++){ const px = R() * w + Math.sin(t * 3e-4 + i) * 20, py = ((R() * h - t * (.01 + R() * .02)) % h + h) % h; x.fillRect(px, py, 2, 2); }
+  }
 }
 
 function size(c){
@@ -141,12 +127,12 @@ function paint(c, s){ size(c); c._s = s; draw(c, s, 0); }
 let stop = () => {};
 function loop(c, s){ // animação contínua de uma tela só (início ou detalhe)
   stop(); if(RM){ draw(c, s, 0); return; }
-  let on = true; const f = t => { if(on){ draw(c, s, t); requestAnimationFrame(f); } };
+  let on = true, last = 0; const f = t => { if(on){ if(t - last > 33){ last = t; draw(c, s, t); } requestAnimationFrame(f); } };
   requestAnimationFrame(f); stop = () => { on = false; };
 }
 function hover(c, s){ // cartões animam só com o cursor em cima
   let on = false; const f = t => { if(on){ draw(c, s, t); requestAnimationFrame(f); } };
-  c.addEventListener('pointerenter', () => { if(!RM){ on = true; requestAnimationFrame(f); } });
+  c.addEventListener('pointerenter', e => { if(!RM && e.pointerType === 'mouse'){ on = true; requestAnimationFrame(f); } });
   c.addEventListener('pointerleave', () => { on = false; });
 }
 
@@ -179,8 +165,17 @@ function detail(id){
   document.title = i.title + ' · Antessala';
 }
 
-const VIEWS = ['home', 'galeria', 'videos', 'lugares', 'item'];
-const HERO = { kind:'field', seed:7, sky:SKY.bruma, gnd:'#9fb4e6' };
+const VIEWS = ['home', 'galeria', 'videos', 'lugares', 'item', 'quarto'];
+function quarto(){
+  let n = 1; try{ n = +localStorage.getItem('as_v') || 1; }catch(e){}
+  const m = HOUR < 5 ? 'São altas horas. Foi você quem deixou a luz acesa.' : HOUR < 12 ? 'É de manhã, mas a janela mostra o fim de tarde.' : HOUR < 18 ? 'A tarde nunca termina neste cômodo.' : 'A noite aqui é mais clara do que lá fora.';
+  $('#quarto').innerHTML = `<div class="detail"><h2>O quarto</h2><p class="sub">Você encontrou o que não estava no menu.</p><div class="frame"><canvas aria-hidden="true"></canvas></div><p>${m}</p><p>Esta é a sua visita número ${n}. A cama está arrumada do jeito que você deixou, e você não lembra de ter deixado.</p><p><a class="more" href="#/">Acordar</a></p></div>`;
+  const c = $('#quarto canvas'), s = { kind:'window', seed:9, sky:SKY.ocaso, gnd:'#6f6aa8' };
+  size(c); c._s = s; loop(c, s); document.title = 'O quarto · Antessala';
+}
+const HOUR = new Date().getHours(), NIGHT = HOUR < 5 || HOUR >= 20;
+const HERO = { kind:'field', seed:7, dust:true, sky: NIGHT ? SKY.noite : HOUR >= 17 ? SKY.ocaso : SKY.bruma, gnd: NIGHT ? '#34407f' : HOUR >= 17 ? '#6a5aa8' : '#9fb4e6' };
+if(NIGHT || HOUR >= 17) document.body.classList.add('noite');
 
 function show(name, arg){
   const v = VIEWS.includes(name) ? name : 'home';
@@ -191,9 +186,10 @@ function show(name, arg){
   if(v === 'videos') fill('#vidGrid', 'videos', card);
   if(v === 'lugares') fill('#placeList', 'lugares', place);
   if(v === 'item') detail(arg);
+  if(v === 'quarto') quarto();
   $$('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.n === (v === 'item' ? (ITEMS.find(i => i.id === arg) || {}).cat : v)));
   $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
-  scrollTo(0, 0);
+  scrollTo(0, 0); $('#main').focus({ preventScroll:true });
 }
 
 function route(first){
@@ -204,7 +200,7 @@ function route(first){
 }
 addEventListener('hashchange', () => route());
 
-addEventListener('resize', () => $$('canvas').forEach(c => { if(c._s && c.offsetParent){ size(c); if(!c.closest('#home,#item')) draw(c, c._s, 0); } }));
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => $$('canvas').forEach(c => { if(c._s && c.offsetParent){ size(c); if(!c.closest('#home,#item,#quarto')) draw(c, c._s, 0); } }), 150); });
 
 $('#burger').onclick = e => {
   const o = $('#menu').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o);
@@ -214,14 +210,16 @@ const WHISPERS = ['A luz do corredor está acesa de novo.', 'Alguém deixou a po
 (function whisper(i = 0){
   const el = $('#whisper'); el.textContent = WHISPERS[i % WHISPERS.length];
   if(RM) return;
-  setTimeout(() => { el.style.opacity = 0; setTimeout(() => whisper(i + 1), 1500); el.style.opacity = 1; }, 5500);
   el.style.opacity = 1;
+  setTimeout(() => { el.style.opacity = 0; setTimeout(() => whisper(i + 1), 1500); }, 5500);
 })();
 document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Ainda está aí?' : 'Antessala'; });
 
 /* ---------- 4) ÁUDIO (gerado no navegador, sem arquivos) ----------
    Para música própria, coloque um .mp3 em assets/audio/ e troque pad() por
    new Audio('assets/audio/arquivo.mp3').play() */
+let tr = null; // faixa própria, se existir
+fetch('assets/audio/ambiente.mp3', { method:'HEAD' }).then(r => { if(r.ok){ tr = new Audio('assets/audio/ambiente.mp3'); tr.loop = true; tr.preload = 'auto'; } }).catch(() => {});
 let AC, master, echo, padOn = false, musicOn = false, sfxOn = true, vol = .5;
 function ac(){
   if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination); }
@@ -249,7 +247,7 @@ function pad(){
     setTimeout(bell, 6000 + Math.random() * 9000);
   })();
 }
-function level(){ if(master) master.gain.setTargetAtTime(musicOn ? vol * .6 : 0, AC.currentTime, musicOn ? 1.5 : .6); }
+function level(){ if(tr){ tr.volume = vol; if(musicOn) tr.play().catch(() => {}); else tr.pause(); return; } if(master) master.gain.setTargetAtTime(musicOn ? vol * .6 : 0, AC.currentTime, musicOn ? 1.5 : .6); }
 function sfx(){
   if(!sfxOn || vol === 0) return;
   const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
@@ -257,8 +255,17 @@ function sfx(){
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12 * vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
   o.connect(g); g.connect(a.destination); o.start(); o.stop(t + 1.5);
 }
-$('#musicBtn').onclick = e => { musicOn = !musicOn; e.currentTarget.setAttribute('aria-pressed', musicOn); if(musicOn) pad(); level(); };
+$('#musicBtn').onclick = e => { musicOn = !musicOn; e.currentTarget.setAttribute('aria-pressed', musicOn); if(musicOn && !tr) pad(); level(); };
 $('#sfxBtn').onclick = e => { sfxOn = !sfxOn; e.currentTarget.setAttribute('aria-pressed', sfxOn); if(sfxOn) sfx(); };
 $('#vol').oninput = e => { vol = +e.target.value; level(); };
 
+addEventListener('keydown', e => { if(e.key === 'Escape'){ $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
+try{ localStorage.setItem('as_v', (+localStorage.getItem('as_v') || 0) + 1); }catch(e){}
+let buf = ''; addEventListener('keydown', e => { if(e.key.length === 1){ buf = (buf + e.key.toLowerCase()).slice(-7); if(buf === 'acordar') location.hash = '#/quarto'; } });
+let fc = 0; $('footer').onclick = () => { if(++fc >= 3){ fc = 0; location.hash = '#/quarto'; } };
+(function glitch(){ setTimeout(() => {
+  const h = $('h1'); if(!$('#home').hidden && !RM){ const o = h.textContent; h.textContent = 'Você nunca saiu daqui.'; setTimeout(() => { h.textContent = o; }, 180); }
+  glitch(); }, 15000 + Math.random() * 20000); })();
+const gl = $('#glow');
+addEventListener('pointermove', e => { if(e.pointerType === 'mouse'){ gl.style.opacity = 1; gl.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; } });
 route(true);
