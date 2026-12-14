@@ -77,3 +77,10 @@ Há 5 salas escondidas. O rodapé mostra o progresso (ex.: `2/5 salas`). Ao acha
 Pequenos segredos: clicar 5 vezes na logo, clicar 3 vezes no título da página inicial, ficar 1 minuto parado, abrir o console do navegador, visitar às 3 da manhã.
 
 Para criar uma sala nova, adicione um objeto na lista `SECRETS` de `content.js` (o endereço é `#/sala/id`) e escolha um gatilho em `script.js`.
+
+## Fotos e vídeos de terceiros (fanart, fan vídeos)
+
+Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e dê o crédito:
+
+- **Vídeo do YouTube:** no item de `cat:'videos'`, adicione `yt:'ID_DO_VIDEO'` (a parte depois de `v=` no link), `poster:'assets/video/capa.jpg'` (uma capa sua, usada na lista) e `credit:'Nome do autor'`, com `link:'https://...'` se quiser. O vídeo continua no canal do autor.
+- **Imagem:** baixe o arquivo (ideal com permissão do autor ou licença livre, como Pexels, Pixabay, Unsplash ou Wikimedia), coloque em `assets/images/` e use `src` com `credit` e `link`.

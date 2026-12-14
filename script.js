@@ -142,7 +142,7 @@ const fmt = s => { s |= 0; return [s / 3600 | 0, s / 60 % 60 | 0, s % 60].map(n 
 const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 const stamp = i => `${MES[i.seed % 12]} ${String(i.seed * 7 % 28 + 1).padStart(2, '0')} ${1993 + i.seed % 9}`;
 const IMG = i => `<img src="${i.cat === 'videos' ? i.poster : i.src}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
-const media = (i, list) => i.src
+const media = (i, list) => (i.yt && !(list && i.poster)) ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(i.yt)}" title="${esc(i.title)}" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>` : i.src
   ? (i.cat !== 'videos' || (list && i.poster) ? IMG(i) : `<video src="${i.src}" ${i.poster ? `poster="${i.poster}"` : ''} controls playsinline loop preload="metadata"></video>`)
   : '<canvas aria-hidden="true"></canvas>';
 const tag = i => i.cat === 'videos' ? `<span class="osd play">▶ PLAY</span><span class="osd tc" data-tc>00:00:00</span><span class="osd date">${stamp(i)}</span><span class="osd sp">SP</span><i class="track" aria-hidden="true"></i>` : '';
@@ -153,7 +153,7 @@ function fill(sel, cat, tpl){
   const el = $(sel), L = ITEMS.filter(i => i.cat === cat);
   if(!el.dataset.b){
     el.innerHTML = L.map(tpl).join(''); el.dataset.b = 1;
-    $$('canvas', el).forEach((c, k) => { c._s = L.filter(i => !i.src)[k]; hover(c, c._s); });
+    $$('canvas', el).forEach((c, k) => { c._s = L.filter(i => !i.src && !i.yt)[k]; hover(c, c._s); });
   }
   $$('canvas', el).forEach(c => paint(c, c._s));
 }
@@ -164,7 +164,7 @@ function detail(id){
   const p = L[(k + L.length - 1) % L.length], n = L[(k + 1) % L.length];
   $('#item').innerHTML = `<div class="detail"><a class="back" href="#/${i.cat}">Voltar</a>
     <div class="frame ${i.cat === 'videos' ? 'vhs' : ''}">${media(i)}${tag(i)}</div>
-    <h2>${esc(i.title)}</h2><p class="sub">${esc(i.sub)}</p>${i.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}
+    <h2>${esc(i.title)}</h2><p class="sub">${esc(i.sub)}</p>${i.credit ? `<p class="credit">${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.credit)}</a>` : esc(i.credit)}</p>` : ''}${i.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}
     <nav class="pn" aria-label="Outros"><a href="#/item/${p.id}">Anterior: ${esc(p.title)}</a><a href="#/item/${n.id}">Próximo: ${esc(n.title)}</a></nav></div>`;
   const c = $('#item canvas'); if(c){ size(c); c._s = i; loop(c, i); }
   document.title = i.title + ' · Antessala';
