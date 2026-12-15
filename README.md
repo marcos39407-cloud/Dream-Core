@@ -84,3 +84,11 @@ Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e
 
 - **Vídeo do YouTube:** no item de `cat:'videos'`, adicione `yt:'ID_DO_VIDEO'` (a parte depois de `v=` no link), `poster:'assets/video/capa.jpg'` (uma capa sua, usada na lista) e `credit:'Nome do autor'`, com `link:'https://...'` se quiser. O vídeo continua no canal do autor.
 - **Imagem:** baixe o arquivo (ideal com permissão do autor ou licença livre, como Pexels, Pixabay, Unsplash ou Wikimedia), coloque em `assets/images/` e use `src` com `credit` e `link`.
+
+## Novidades (v4)
+
+- **Interface nova:** um "computador antigo" dreamcore, com janelas de bisel, barra de tarefas, menu Iniciar, relógio e ícones na área de trabalho. O céu muda com a hora do dia.
+- **Música nova:** caixa de música com acordes suaves, eco de salão vazio e chiado de fita gasta, tudo gerado no navegador. Para usar um arquivo seu, coloque `ambiente.mp3` em `assets/audio/` (ou na raiz).
+- **Imagens e vídeos mais teimosos:** se um arquivo não for achado em `assets/images/` ou `assets/video/`, o site procura o mesmo nome na raiz. Assim funciona mesmo se você enviar os arquivos soltos, sem pastas.
+- **Vídeo preto corrigido:** removi os efeitos de mistura de cores que ficavam por cima do vídeo em alguns celulares.
+- **Dica de envio pelo celular:** no GitHub do celular não dá para enviar pastas, então envie os `.jpg`, `.mp4` e `.mp3` direto na raiz do repositório.

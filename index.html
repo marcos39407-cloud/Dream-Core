@@ -5,74 +5,91 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Antessala</title>
 <meta name="description" content="Um lugar que parece familiar, mas não é. Galeria, fitas e lugares dreamcore.">
-<meta name="theme-color" content="#0d0f22">
+<meta name="theme-color" content="#c5ddfb">
 <meta property="og:title" content="Antessala">
 <meta property="og:description" content="Um lugar que parece familiar, mas não é.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='14' width='32' height='72' rx='16' fill='%23f2b8d0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='34' y='14' width='32' height='72' rx='16' fill='%23f7bfd9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,500&family=Jost:wght@300;400&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="fog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="glow" id="glow" aria-hidden="true"></div>
-<div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Pular para o conteúdo</a>
-
-<header class="bar">
-  <a class="brand" href="#/">Antessala</a>
-  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
-  <div class="menu" id="menu">
-    <nav id="nav" aria-label="Principal">
-      <a href="#/galeria" data-n="galeria">Galeria</a>
-      <a href="#/videos" data-n="videos">Fitas</a>
-      <a href="#/lugares" data-n="lugares">Lugares</a>
-    </nav>
-    <div class="snd" role="group" aria-label="Som">
-      <button id="musicBtn" aria-pressed="false"><i aria-hidden="true">♪</i> Música <span class="eq" aria-hidden="true"><b></b><b></b><b></b></span></button>
-      <button id="sfxBtn" aria-pressed="true"><i aria-hidden="true">✦</i> Efeitos</button>
-      <input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume">
-    </div>
-  </div>
-</header>
 
 <main id="main" tabindex="-1">
   <section id="home">
     <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="icons">
+      <a class="ico" href="#/galeria"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 11h13l3 4h18v20H3z" fill="#f7d98a" stroke="#8a6a1f" stroke-width="1.5"/><path d="M3 17h34v18H3z" fill="#ffe9a8" stroke="#8a6a1f" stroke-width="1.5"/></svg><span>Galeria</span></a>
+      <a class="ico" href="#/videos"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="34" height="22" rx="2" fill="#cdb8f5" stroke="#3a3470" stroke-width="1.5"/><rect x="8" y="13" width="24" height="9" fill="#fdf1f7" stroke="#3a3470"/><circle cx="14" cy="17.5" r="2.6" fill="#3a3470"/><circle cx="26" cy="17.5" r="2.6" fill="#3a3470"/><rect x="13" y="25" width="14" height="4" fill="#8fb2f5" stroke="#3a3470"/></svg><span>Fitas</span></a>
+      <a class="ico" href="#/lugares"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 19 20 6l15 13v15H5z" fill="#f7bfd9" stroke="#3a3470" stroke-width="1.5"/><rect x="16" y="22" width="8" height="12" fill="#fff" stroke="#3a3470"/></svg><span>Lugares</span></a>
+    </div>
     <div class="hero-copy">
       <h1>Você já esteve aqui.</h1>
       <p class="whisper" id="whisper" aria-live="off"></p>
+      <p class="counter">Visitante nº <b id="vis">000001</b></p>
     </div>
     <a class="door-link" href="#/lugares" aria-label="Abrir a porta e ver os lugares"></a>
     <a class="enter" href="#/galeria">Entrar na galeria</a>
   </section>
 
-  <section id="galeria" class="page" hidden>
-    <h2>Galeria</h2>
-    <p class="lede">Imagens de lugares que ninguém fotografou. Passe o cursor sobre uma delas: o céu se mexe.</p>
-    <div class="grid" id="galGrid"></div>
+  <section id="galeria" class="page win" hidden>
+    <div class="tb"><span class="ti">Galeria</span><span class="tbb"><a href="#/" aria-label="Fechar">×</a></span></div>
+    <div class="wb">
+      <h2>Galeria</h2>
+      <p class="lede">Imagens de lugares que ninguém fotografou. Passe o cursor sobre as desenhadas: o céu se mexe.</p>
+      <div class="grid" id="galGrid"></div>
+    </div>
   </section>
 
-  <section id="videos" class="page" hidden>
-    <h2>Fitas</h2>
-    <p class="lede">Gravações encontradas sem etiqueta. Aperte play e deixe o tempo correr. Para trocar por vídeos reais, veja o README.</p>
-    <div class="grid tapes" id="vidGrid"></div>
+  <section id="videos" class="page win" hidden>
+    <div class="tb"><span class="ti">Fitas</span><span class="tbb"><a href="#/" aria-label="Fechar">×</a></span></div>
+    <div class="wb">
+      <h2>Fitas</h2>
+      <p class="lede">Gravações encontradas sem etiqueta. Aperte play e deixe o tempo correr.</p>
+      <div class="grid tapes" id="vidGrid"></div>
+    </div>
   </section>
 
-  <section id="lugares" class="page" hidden>
-    <h2>Lugares</h2>
-    <p class="lede">Lugares que você reconhece sem saber de onde. Escolha um para visitar.</p>
-    <div id="placeList"></div>
+  <section id="lugares" class="page win" hidden>
+    <div class="tb"><span class="ti">Lugares</span><span class="tbb"><a href="#/" aria-label="Fechar">×</a></span></div>
+    <div class="wb">
+      <h2>Lugares</h2>
+      <p class="lede">Lugares que você reconhece sem saber de onde. Escolha um para visitar.</p>
+      <div id="placeList"></div>
+    </div>
   </section>
 
-  <section id="item" class="page" hidden></section>
-  <section id="quarto" class="page" hidden></section>
-  <section id="sala" class="page" hidden></section>
+  <section id="item" class="page win" hidden></section>
+  <section id="quarto" class="page win" hidden></section>
+  <section id="sala" class="page win" hidden></section>
 </main>
 
 <footer><span id="fmsg">Se ainda está acordado, a luz do corredor continua acesa.</span> <small id="found"></small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="taskbar">
+  <button class="start" id="burger" aria-label="Menu Iniciar" aria-expanded="false"><span aria-hidden="true">✿</span><b class="brand">Antessala</b></button>
+  <div class="menu" id="menu">
+    <nav id="nav" aria-label="Principal">
+      <a href="#/" data-n="home">Início</a>
+      <a href="#/galeria" data-n="galeria">Galeria</a>
+      <a href="#/videos" data-n="videos">Fitas</a>
+      <a href="#/lugares" data-n="lugares">Lugares</a>
+    </nav>
+  </div>
+  <span class="taskbtn" id="task">Início</span>
+  <div class="tray snd" role="group" aria-label="Som">
+    <button id="musicBtn" aria-pressed="false" aria-label="Música" title="Música"><i aria-hidden="true">♪</i><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span></button>
+    <button id="sfxBtn" aria-pressed="true" aria-label="Efeitos" title="Efeitos"><i aria-hidden="true">✦</i></button>
+    <input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume">
+    <span class="clock" id="clock">--:--</span>
+  </div>
+</header>
 
 <noscript><p style="position:relative;z-index:99;padding:6rem 2rem">Este lugar precisa de JavaScript para existir.</p></noscript>
 <script src="content.js"></script>

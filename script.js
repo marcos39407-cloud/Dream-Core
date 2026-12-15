@@ -138,12 +138,13 @@ function hover(c, s){ // cartões animam só com o cursor em cima
 }
 
 /* ---------- 3) PÁGINAS ---------- */
+const win = (t, body, close = '#/') => `<div class="tb"><span class="ti">${esc(t)}</span><span class="tbb"><a href="${close}" aria-label="Fechar">×</a></span></div><div class="wb">${body}</div>`;
 const fmt = s => { s |= 0; return [s / 3600 | 0, s / 60 % 60 | 0, s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
 const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 const stamp = i => `${MES[i.seed % 12]} ${String(i.seed * 7 % 28 + 1).padStart(2, '0')} ${1993 + i.seed % 9}`;
 const IMG = i => `<img src="${i.cat === 'videos' ? i.poster : i.src}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
 const media = (i, list) => (i.yt && !(list && i.poster)) ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(i.yt)}" title="${esc(i.title)}" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>` : i.src
-  ? (i.cat !== 'videos' || (list && i.poster) ? IMG(i) : `<video src="${i.src}" ${i.poster ? `poster="${i.poster}"` : ''} controls playsinline loop preload="metadata"></video>`)
+  ? (i.cat !== 'videos' || (list && i.poster) ? IMG(i) : `<video src="${i.src}#t=0.1" controls playsinline loop preload="metadata"></video>`)
   : '<canvas aria-hidden="true"></canvas>';
 const tag = i => i.cat === 'videos' ? `<span class="osd play">▶ PLAY</span><span class="osd tc" data-tc>00:00:00</span><span class="osd date">${stamp(i)}</span><span class="osd sp">SP</span><i class="track" aria-hidden="true"></i>` : '';
 const card = i => `<a class="card ${i.cat === 'videos' ? 'vhs' : ''}" href="#/item/${i.id}"><div class="frame">${media(i, true)}${tag(i)}</div><div class="cap"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></div></a>`;
@@ -162,10 +163,10 @@ function detail(id){
   const i = ITEMS.find(v => v.id === id); if(!i){ location.hash = '#/'; return; }
   const L = ITEMS.filter(v => v.cat === i.cat), k = L.indexOf(i);
   const p = L[(k + L.length - 1) % L.length], n = L[(k + 1) % L.length];
-  $('#item').innerHTML = `<div class="detail"><a class="back" href="#/${i.cat}">Voltar</a>
+  $('#item').innerHTML = win(i.title, `<div class="detail"><a class="back" href="#/${i.cat}">« Voltar</a>
     <div class="frame ${i.cat === 'videos' ? 'vhs' : ''}">${media(i)}${tag(i)}</div>
     <h2>${esc(i.title)}</h2><p class="sub">${esc(i.sub)}</p>${i.credit ? `<p class="credit">${i.link ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.credit)}</a>` : esc(i.credit)}</p>` : ''}${i.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}
-    <nav class="pn" aria-label="Outros"><a href="#/item/${p.id}">Anterior: ${esc(p.title)}</a><a href="#/item/${n.id}">Próximo: ${esc(n.title)}</a></nav></div>`;
+    <nav class="pn" aria-label="Outros"><a href="#/item/${p.id}">Anterior: ${esc(p.title)}</a><a href="#/item/${n.id}">Próximo: ${esc(n.title)}</a></nav></div>`, '#/' + i.cat);
   const c = $('#item canvas'); if(c){ size(c); c._s = i; loop(c, i); }
   document.title = i.title + ' · Antessala';
 }
@@ -175,7 +176,7 @@ function quarto(){
   found('quarto');
   let n = 1; try{ n = +localStorage.getItem('as_v') || 1; }catch(e){}
   const m = HOUR < 5 ? 'São altas horas. Foi você quem deixou a luz acesa.' : HOUR < 12 ? 'É de manhã, mas a janela mostra o fim de tarde.' : HOUR < 18 ? 'A tarde nunca termina neste cômodo.' : 'A noite aqui é mais clara do que lá fora.';
-  $('#quarto').innerHTML = `<div class="detail"><h2>O quarto</h2><p class="sub">Você encontrou o que não estava no menu.</p><div class="frame"><canvas aria-hidden="true"></canvas></div><p>${m}</p><p>Esta é a sua visita número ${n}. A cama está arrumada do jeito que você deixou, e você não lembra de ter deixado.</p><p>No canto há um espelho. Ele só responde ao nome que tem.</p><p><a class="more" href="#/">Acordar</a></p></div>`;
+  $('#quarto').innerHTML = win('quarto.exe', `<div class="detail"><h2>O quarto</h2><p class="sub">Você encontrou o que não estava no menu.</p><div class="frame"><canvas aria-hidden="true"></canvas></div><p>${m}</p><p>Esta é a sua visita número ${n}. A cama está arrumada do jeito que você deixou, e você não lembra de ter deixado.</p><p>No canto há um espelho. Ele só responde ao nome que tem.</p><p><a class="more" href="#/">Acordar</a></p></div>`);
   const c = $('#quarto canvas'), s = { kind:'window', seed:9, sky:SKY.ocaso, gnd:'#6f6aa8' };
   size(c); c._s = s; loop(c, s); document.title = 'O quarto · Antessala';
 }
@@ -196,7 +197,7 @@ function show(name, arg){
   if(v === 'sala') sala(arg);
   $$('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.n === (v === 'item' ? (ITEMS.find(i => i.id === arg) || {}).cat : v)));
   $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
-  scrollTo(0, 0); $('#main').focus({ preventScroll:true });
+  scrollTo(0, 0); $('#main').focus({ preventScroll:true }); taskLabel(v);
 }
 
 let rt;
@@ -224,47 +225,72 @@ const WHISPERS = ['A luz do corredor está acesa de novo.', 'Alguém deixou a po
 let realTitle = document.title;
 document.addEventListener('visibilitychange', () => { if(document.hidden){ realTitle = document.title; document.title = 'Ainda está aí?'; } else document.title = realTitle; });
 
-/* ---------- 4) ÁUDIO (gerado no navegador, sem arquivos) ----------
-   Para música própria, coloque um .mp3 em assets/audio/ e troque pad() por
-   new Audio('assets/audio/arquivo.mp3').play() */
-let tr = null; // faixa própria, se existir
-fetch('assets/audio/ambiente.mp3', { method:'HEAD' }).then(r => { if(r.ok){ tr = new Audio('assets/audio/ambiente.mp3'); tr.loop = true; tr.preload = 'auto'; } }).catch(() => {});
-let AC, master, echo, padOn = false, musicOn = false, sfxOn = true, vol = .5;
+/* ---------- 4) ÁUDIO: caixa de música em fita velha (gerada no navegador) ----------
+   Para música própria, coloque assets/audio/ambiente.mp3 (ou ambiente.mp3 na raiz): ele toca no lugar do som gerado. */
+let tr = null;
+(async () => { for(const u of ['assets/audio/ambiente.mp3', 'ambiente.mp3']){ try{ const r = await fetch(u, { method:'HEAD' }); if(r.ok){ tr = new Audio(u); tr.loop = true; tr.preload = 'auto'; break; } }catch(e){} } })();
+let AC, master, bus, musicOn = false, sfxOn = true, vol = .5, seq = null, step = 0, nextT = 0;
+const mhz = n => 440 * Math.pow(2, (n - 69) / 12);
 function ac(){
-  if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination); }
+  if(!AC){
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
+    bus = AC.createGain();
+    const wow = AC.createDelay(.1); wow.delayTime.value = .02; // fita gasta: o tom "boia" devagar
+    [[.55, .0016], [5.3, .0003]].forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; g.gain.value = d; o.connect(g); g.connect(wow.delayTime); o.start(); });
+    const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
+    bus.connect(wow); wow.connect(lp); lp.connect(master);
+    const d1 = AC.createDelay(1), d2 = AC.createDelay(1), fb = AC.createGain(), wet = AC.createGain(), dl = AC.createBiquadFilter(); // eco de salão vazio
+    d1.delayTime.value = .41; d2.delayTime.value = .67; fb.gain.value = .45; wet.gain.value = .5; dl.type = 'lowpass'; dl.frequency.value = 1800;
+    lp.connect(d1); d1.connect(dl); dl.connect(d2); d2.connect(fb); fb.connect(d1); dl.connect(wet); d2.connect(wet); wet.connect(master);
+    const len = AC.sampleRate * 2, buf = AC.createBuffer(1, len, AC.sampleRate), ch = buf.getChannelData(0); // chiado
+    for(let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * .5;
+    const ns = AC.createBufferSource(), hp = AC.createBiquadFilter(), ng = AC.createGain(); ns.buffer = buf; ns.loop = true; hp.type = 'highpass'; hp.frequency.value = 3500; ng.gain.value = .012;
+    ns.connect(hp); hp.connect(ng); ng.connect(master); ns.start();
+  }
   if(AC.state === 'suspended') AC.resume();
   return AC;
 }
-function pad(){
-  if(padOn) return; padOn = true; const a = ac();
-  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(master);
-  echo = a.createDelay(); echo.delayTime.value = .55; const fb = a.createGain(); fb.gain.value = .45;
-  echo.connect(fb); fb.connect(echo); echo.connect(master);
-  [220, 277.18, 329.63, 415.3, 493.88].forEach((f, i) => [-6, 6].forEach(d => {
-    const o = a.createOscillator(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain();
-    o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = d; g.gain.value = .05;
-    l.frequency.value = .05 + i * .03; lg.gain.value = .03; l.connect(lg); lg.connect(g.gain);
-    o.connect(g); g.connect(lp); o.start(); l.start();
-  }));
-  (function bell(){
-    if(musicOn){
-      const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-      o.frequency.value = [659.25, 739.99, 880, 987.77, 1108.73][Math.random() * 5 | 0];
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + 6);
-      o.connect(g); g.connect(master); g.connect(echo); o.start(); o.stop(t + 6.2);
-    }
-    setTimeout(bell, 6000 + Math.random() * 9000);
-  })();
+function pluck(f, t, g){ // nota de caixa de música
+  [[1, 1], [2, .28], [3.01, .1], [4.2, .04]].forEach(([m, a]) => {
+    const o = AC.createOscillator(), e = AC.createGain(); o.frequency.value = f * m;
+    e.gain.setValueAtTime(.0001, t); e.gain.exponentialRampToValueAtTime(g * a, t + .006); e.gain.exponentialRampToValueAtTime(.0001, t + 2.2 / Math.sqrt(m));
+    o.connect(e); e.connect(bus); o.start(t); o.stop(t + 2.4);
+  });
 }
-function level(){ if(tr){ tr.volume = vol; if(musicOn) tr.play().catch(() => {}); else tr.pause(); return; } if(master) master.gain.setTargetAtTime(musicOn ? vol * .6 : 0, AC.currentTime, musicOn ? 1.5 : .6); }
-function sfx(){
+function padNote(f, t, d){ // acorde suave de teclado antigo
+  [-5, 5].forEach(c => {
+    const o = AC.createOscillator(), e = AC.createGain(), lp = AC.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = c; lp.type = 'lowpass'; lp.frequency.value = 900;
+    e.gain.setValueAtTime(.0001, t); e.gain.linearRampToValueAtTime(.03, t + 1.6); e.gain.setValueAtTime(.03, t + d - 1.2); e.gain.linearRampToValueAtTime(.0001, t + d + .6);
+    o.connect(lp); lp.connect(e); e.connect(bus); o.start(t); o.stop(t + d + .7);
+  });
+}
+const CH = [[48, 60, 64, 67, 71], [45, 57, 60, 64, 67], [41, 53, 57, 60, 64], [43, 55, 59, 62, 64]]; // Cmaj7 · Am7 · Fmaj7 · G6
+const ME = [76,0,79,0,83,0,79,76, 81,0,79,0,76,0,72,0, 77,0,81,0,84,0,81,77, 79,0,76,0,74,0,71,0];
+function seqTick(){
+  const sp = 60 / 56 / 2;
+  while(nextT < AC.currentTime + 1.5){
+    const i = step % 32, n = ME[i];
+    if(i % 8 === 0) CH[i >> 3].forEach(k => padNote(mhz(k), nextT, sp * 8));
+    if(n && Math.random() > .12) pluck(mhz(n + (step % 64 >= 32 && Math.random() < .3 ? 12 : 0)), nextT + (Math.random() - .5) * .02, .16);
+    if(i % 16 === 4 && Math.random() < .5) pluck(mhz(95), nextT, .05);
+    step++; nextT += sp;
+  }
+}
+function level(){
+  if(tr){ tr.volume = vol; if(musicOn) tr.play().catch(() => {}); else tr.pause(); return; }
+  if(musicOn){ ac(); if(!seq){ step = 0; nextT = AC.currentTime + .1; seqTick(); seq = setInterval(seqTick, 300); } }
+  else if(seq){ clearInterval(seq); seq = null; }
+  if(master) master.gain.setTargetAtTime(musicOn ? vol * 1.1 : 0, AC.currentTime, musicOn ? 1.2 : .5);
+}
+function sfx(){ // plim de computador antigo
   if(!sfxOn || vol === 0) return;
-  const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-  o.frequency.value = [523.25, 659.25, 783.99][Math.random() * 3 | 0];
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12 * vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
-  o.connect(g); g.connect(a.destination); o.start(); o.stop(t + 1.5);
+  const a = ac(), t = a.currentTime;
+  [[1318.5, 0], [1760, .09]].forEach(([f, dt]) => { const o = a.createOscillator(), e = a.createGain(); o.type = 'triangle'; o.frequency.value = f;
+    e.gain.setValueAtTime(.0001, t + dt); e.gain.exponentialRampToValueAtTime(.18 * vol, t + dt + .01); e.gain.exponentialRampToValueAtTime(.0001, t + dt + .9);
+    o.connect(e); e.connect(a.destination); o.start(t + dt); o.stop(t + dt + 1); });
 }
-$('#musicBtn').onclick = e => { musicOn = !musicOn; e.currentTarget.setAttribute('aria-pressed', musicOn); if(musicOn && !tr) pad(); level(); };
+$('#musicBtn').onclick = e => { musicOn = !musicOn; e.currentTarget.setAttribute('aria-pressed', musicOn); level(); };
 $('#sfxBtn').onclick = e => { sfxOn = !sfxOn; e.currentTarget.setAttribute('aria-pressed', sfxOn); if(sfxOn) sfx(); };
 $('#vol').oninput = e => { vol = +e.target.value; level(); };
 
@@ -295,7 +321,7 @@ function found(id){
 function sala(id){
   const r = SECRETS.find(v => v.id === id); if(!r){ location.hash = '#/'; return; }
   const n = found(id);
-  $('#sala').innerHTML = `<div class="detail"><h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}</p><div class="frame"><canvas aria-hidden="true"></canvas></div>${r.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}${n >= TOTAL ? '<p class="gold">Você encontrou todas as salas. Agora a porta da página inicial brilha só para você.</p>' : ''}<p><a class="more" href="#/">Acordar</a></p></div>`;
+  $('#sala').innerHTML = win(r.id + '.exe', `<div class="detail"><h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}</p><div class="frame"><canvas aria-hidden="true"></canvas></div>${r.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}${n >= TOTAL ? '<p class="gold">Você encontrou todas as salas. Agora a porta da página inicial brilha só para você.</p>' : ''}<p><a class="more" href="#/">Acordar</a></p></div>`);
   const c = $('#sala canvas'); size(c); c._s = r; loop(c, r); document.title = r.title + ' · Antessala';
 }
 tally();
@@ -330,7 +356,7 @@ function fallingStar(){
 // brilhos flutuando pela tela
 (function sparkles(){
   const c = $('#stars'); if(RM){ c.remove(); return; }
-  const x = c.getContext('2d'), N = matchMedia('(hover:none)').matches ? 22 : 46, COL = ['#ffffff', '#f7bfd9', '#cdb8f5', '#a9cdf7'];
+  const x = c.getContext('2d'), N = matchMedia('(hover:none)').matches ? 14 : 30, COL = ['#ffffff', '#f7bfd9', '#cdb8f5', '#a9cdf7'];
   let W, H; const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; fit(); addEventListener('resize', fit);
   const mk = fresh => ({ x:Math.random() * W, y:fresh ? Math.random() * H : H + 10, r:1 + Math.random() * 2.4, v:.1 + Math.random() * .35, p:Math.random() * 6.3, s:.6 + Math.random() * 1.4, c:COL[Math.random() * 4 | 0] });
   const P = Array.from({ length:N }, () => mk(true));
@@ -341,5 +367,17 @@ function fallingStar(){
     requestAnimationFrame(f);
   })(0);
 })();
+
+
+/* ---------- 6) v4: caminho das mídias, relógio, menu iniciar ---------- */
+addEventListener('error', e => { // se o arquivo não está em assets/..., procura na raiz do site (upload sem pastas)
+  const t = e.target; if(!t || !/^(IMG|VIDEO)$/.test(t.tagName) || t.dataset.fb) return;
+  const u = t.getAttribute('src'); if(!u || /^(https?:|data:)/.test(u) || u.indexOf('/') < 0) return;
+  t.dataset.fb = 1; t.setAttribute('src', u.split('/').pop());
+}, true);
+function taskLabel(v){ const t = document.title.replace(' · Antessala', ''); $('#task').textContent = t !== 'Antessala' ? t : ({ home:'Início', galeria:'Galeria', videos:'Fitas', lugares:'Lugares' }[v] || t); }
+const clockTick = () => { $('#clock').textContent = new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }; clockTick(); setInterval(clockTick, 20000);
+try{ $('#vis').textContent = String(+localStorage.getItem('as_v') || 1).padStart(6, '0'); }catch(e){}
+document.addEventListener('click', e => { if(!e.target.closest('#menu,#burger')){ $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
 
 route(true);
