@@ -188,7 +188,6 @@ function show(name, arg){
   const v = VIEWS.includes(name) ? name : 'home';
   VIEWS.forEach(n => { $('#' + n).hidden = n !== v; });
   stop(); document.title = 'Antessala';
-  if(v === 'home'){ const c = $('#sky'); size(c); c._s = HERO; loop(c, HERO); }
   if(v === 'galeria') fill('#galGrid', 'galeria', card);
   if(v === 'videos') fill('#vidGrid', 'videos', card);
   if(v === 'lugares') fill('#placeList', 'lugares', place);
@@ -197,7 +196,7 @@ function show(name, arg){
   if(v === 'sala') sala(arg);
   $$('#nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.n === (v === 'item' ? (ITEMS.find(i => i.id === arg) || {}).cat : v)));
   $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
-  scrollTo(0, 0); $('#main').focus({ preventScroll:true }); taskLabel(v);
+  scrollTo(0, 0); $('#main').focus({ preventScroll:true }); taskLabel(v); document.body.dataset.v = v;
 }
 
 let rt;
@@ -355,7 +354,7 @@ function fallingStar(){
 
 // brilhos flutuando pela tela
 (function sparkles(){
-  const c = $('#stars'); if(RM){ c.remove(); return; }
+  const c = $('#stars'); c.remove(); return;
   const x = c.getContext('2d'), N = matchMedia('(hover:none)').matches ? 14 : 30, COL = ['#ffffff', '#f7bfd9', '#cdb8f5', '#a9cdf7'];
   let W, H; const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; fit(); addEventListener('resize', fit);
   const mk = fresh => ({ x:Math.random() * W, y:fresh ? Math.random() * H : H + 10, r:1 + Math.random() * 2.4, v:.1 + Math.random() * .35, p:Math.random() * 6.3, s:.6 + Math.random() * 1.4, c:COL[Math.random() * 4 | 0] });
@@ -379,5 +378,14 @@ function taskLabel(v){ const t = document.title.replace(' · Antessala', ''); $(
 const clockTick = () => { $('#clock').textContent = new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }; clockTick(); setInterval(clockTick, 20000);
 try{ $('#vis').textContent = String(+localStorage.getItem('as_v') || 1).padStart(6, '0'); }catch(e){}
 document.addEventListener('click', e => { if(!e.target.closest('#menu,#burger')){ $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); } });
+
+
+/* ---------- 7) v6: colagem da página inicial ---------- */
+const WARN = ['Sua existência foi salva com sucesso.', 'Você está seguro aqui. Pode ficar.', 'Alguém deixou a porta aberta para você.', 'Nada aqui vai te esquecer.', 'Este aviso é só para dizer que está tudo bem.'];
+const fitScene = () => $('.scene').setAttribute('viewBox', innerWidth < 700 ? '110 150 780 550' : '0 0 1000 700'); fitScene(); addEventListener('resize', fitScene);
+let wi = 0; $('#warnBox').addEventListener('click', () => { wi = (wi + 1) % WARN.length; $('#warnMsg').textContent = WARN[wi]; sfx(); });
+addEventListener('pointermove', e => { const s = document.documentElement.style; s.setProperty('--ex', (e.clientX / innerWidth * 2 - 1).toFixed(2)); s.setProperty('--ey', (e.clientY / innerHeight * 2 - 1).toFixed(2)); }, { passive:true });
+let sc = 0; $('.smile').addEventListener('click', () => { sfx(); if(++sc % 3 === 0) toast('Tudo bem. Ele só está cansado.'); });
+$('.fdoor').addEventListener('click', () => { sfx(); toast('Essa porta ainda não abre daqui de baixo.'); });
 
 route(true);

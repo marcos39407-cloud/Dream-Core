@@ -98,3 +98,9 @@ Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e
 - Céu azul pastel com nuvens, brilho de sol, tons de rosa e pêssego, grama clara e porta luminosa. À noite (depois das 20h e antes das 5h) o céu escurece; no fim de tarde fica rosa e pêssego.
 - Fotos viram polaroides desbotadas, as páginas viram painéis de vidro fosco, e a barra de baixo ficou só uma faixa suave com o menu, a música, os efeitos e o relógio.
 - Cores e fontes ficam nas variáveis `:root` no fim do `style.css`.
+
+## Visual (v6): colagem Dreamcore
+
+- **Página inicial** montada como a colagem clássica: céu azul forte com nuvens, grama vibrante, escada de pedra até uma porta rachada, cogumelos com olho, olhos que seguem o cursor, olho gigante no céu, rostinho triste e avisos empilhados no estilo Windows 98.
+- A porta leva aos **Lugares**. O aviso tem botões para Galeria, Fitas e Lugares, e muda de frase quando você clica nele.
+- Páginas internas são janelas de aviso sobre o céu e a grama. O desenho da cena está no `index.html` (bloco `<svg class="scene">`).
