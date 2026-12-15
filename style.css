@@ -191,3 +191,7 @@ footer small{font-style:normal;margin-left:.4rem}
   html{scroll-behavior:auto}
   .fstar{top:30%}
 }
+
+/* vídeo sempre dentro da moldura (antes transbordava e escondia os controles) */
+.frame video{display:block;width:100%;height:100%;object-fit:cover;background:#120f2c}
+.detail .frame.vhs{aspect-ratio:4/3}

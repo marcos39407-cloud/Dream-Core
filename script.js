@@ -142,9 +142,10 @@ const win = (t, body, close = '#/') => `<div class="tb"><span class="ti">${esc(t
 const fmt = s => { s |= 0; return [s / 3600 | 0, s / 60 % 60 | 0, s % 60].map(n => String(n).padStart(2, '0')).join(':'); };
 const MES = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
 const stamp = i => `${MES[i.seed % 12]} ${String(i.seed * 7 % 28 + 1).padStart(2, '0')} ${1993 + i.seed % 9}`;
-const IMG = i => `<img src="${i.cat === 'videos' ? i.poster : i.src}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
+const U = p => (window.MEDIA && MEDIA[p]) || p;
+const IMG = i => `<img src="${U(i.cat === 'videos' ? i.poster : i.src)}" alt="${esc(i.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
 const media = (i, list) => (i.yt && !(list && i.poster)) ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(i.yt)}" title="${esc(i.title)}" loading="lazy" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>` : i.src
-  ? (i.cat !== 'videos' || (list && i.poster) ? IMG(i) : `<video src="${i.src}#t=0.1" controls playsinline loop preload="metadata"></video>`)
+  ? (i.cat !== 'videos' || (list && i.poster) ? IMG(i) : `<video src="${U(i.src)}${/^data:/.test(U(i.src)) ? '' : '#t=3'}" ${i.poster ? `poster="${U(i.poster)}"` : ''} controls playsinline loop preload="metadata"></video>`)
   : '<canvas aria-hidden="true"></canvas>';
 const tag = i => i.cat === 'videos' ? `<span class="osd play">▶ PLAY</span><span class="osd tc" data-tc>00:00:00</span><span class="osd date">${stamp(i)}</span><span class="osd sp">SP</span><i class="track" aria-hidden="true"></i>` : '';
 const card = i => `<a class="card ${i.cat === 'videos' ? 'vhs' : ''}" href="#/item/${i.id}"><div class="frame">${media(i, true)}${tag(i)}</div><div class="cap"><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></div></a>`;

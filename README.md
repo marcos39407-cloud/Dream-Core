@@ -104,3 +104,9 @@ Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e
 - **Página inicial** montada como a colagem clássica: céu azul forte com nuvens, grama vibrante, escada de pedra até uma porta rachada, cogumelos com olho, olhos que seguem o cursor, olho gigante no céu, rostinho triste e avisos empilhados no estilo Windows 98.
 - A porta leva aos **Lugares**. O aviso tem botões para Galeria, Fitas e Lugares, e muda de frase quando você clica nele.
 - Páginas internas são janelas de aviso sobre o céu e a grama. O desenho da cena está no `index.html` (bloco `<svg class="scene">`).
+
+## Correção de imagens e vídeos (v6.1)
+
+- **`media.js`:** guarda cópias embutidas das imagens e vídeos padrão. Com ele, o site mostra tudo mesmo sem as pastas `assets`. Basta enviar estes 5 arquivos juntos, direto na raiz do repositório: `index.html`, `style.css`, `script.js`, `content.js` e `media.js`.
+- **Vídeo:** os controles ficavam cortados para fora da moldura (parecia tela preta sem botão de play). Isso foi corrigido, e o vídeo mostra a capa até você apertar play.
+- **Arquivos seus:** para usar uma imagem ou vídeo próprio, coloque em `assets/` com um nome novo e aponte em `content.js`. O `media.js` só cobre os nomes padrão.
