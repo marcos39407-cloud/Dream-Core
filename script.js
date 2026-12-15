@@ -181,8 +181,8 @@ function quarto(){
   size(c); c._s = s; loop(c, s); document.title = 'O quarto · Antessala';
 }
 const HOUR = new Date().getHours(), NIGHT = HOUR < 5 || HOUR >= 20;
-const HERO = { kind:'field', seed:7, dust:true, sky: NIGHT ? SKY.noite : HOUR >= 17 ? SKY.ocaso : SKY.bruma, gnd: NIGHT ? '#34407f' : HOUR >= 17 ? '#6a5aa8' : '#9fb4e6' };
-if(NIGHT || HOUR >= 17) document.body.classList.add('noite');
+const HERO = { kind:'field', seed:7, dust:true, sky: NIGHT ? SKY.noite : HOUR >= 17 ? ['#a9b4ee', '#f5c3dc', '#ffe2c8'] : ['#86b6f2', '#cfe3fb', '#f8dcec'], gnd: NIGHT ? '#34407f' : HOUR >= 17 ? '#b49ad8' : '#a6cfb0' };
+if(NIGHT) document.body.classList.add('noite');
 
 function show(name, arg){
   const v = VIEWS.includes(name) ? name : 'home';

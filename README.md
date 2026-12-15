@@ -92,3 +92,9 @@ Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e
 - **Imagens e vídeos mais teimosos:** se um arquivo não for achado em `assets/images/` ou `assets/video/`, o site procura o mesmo nome na raiz. Assim funciona mesmo se você enviar os arquivos soltos, sem pastas.
 - **Vídeo preto corrigido:** removi os efeitos de mistura de cores que ficavam por cima do vídeo em alguns celulares.
 - **Dica de envio pelo celular:** no GitHub do celular não dá para enviar pastas, então envie os `.jpg`, `.mp4` e `.mp3` direto na raiz do repositório.
+
+## Visual (v5): Dreamcore clássico
+
+- Céu azul pastel com nuvens, brilho de sol, tons de rosa e pêssego, grama clara e porta luminosa. À noite (depois das 20h e antes das 5h) o céu escurece; no fim de tarde fica rosa e pêssego.
+- Fotos viram polaroides desbotadas, as páginas viram painéis de vidro fosco, e a barra de baixo ficou só uma faixa suave com o menu, a música, os efeitos e o relógio.
+- Cores e fontes ficam nas variáveis `:root` no fim do `style.css`.
