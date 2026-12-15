@@ -321,8 +321,8 @@ function found(id){
 function sala(id){
   const r = SECRETS.find(v => v.id === id); if(!r){ location.hash = '#/'; return; }
   const n = found(id);
-  $('#sala').innerHTML = win(r.id + '.exe', `<div class="detail"><h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}</p><div class="frame"><canvas aria-hidden="true"></canvas></div>${r.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}${n >= TOTAL ? '<p class="gold">Você encontrou todas as salas. Agora a porta da página inicial brilha só para você.</p>' : ''}<p><a class="more" href="#/">Acordar</a></p></div>`);
-  const c = $('#sala canvas'); size(c); c._s = r; loop(c, r); document.title = r.title + ' · Antessala';
+  $('#sala').innerHTML = win(r.id + '.exe', `<div class="detail"><h2>${esc(r.title)}</h2><p class="sub">${esc(r.sub)}</p><div class="frame">${r.src ? `<img src="${U(r.src)}" alt="${esc(r.title)}" style="width:100%;height:100%;object-fit:cover">` : '<canvas aria-hidden="true"></canvas>'}</div>${r.text.split('\n').map(t => `<p>${esc(t)}</p>`).join('')}${n >= TOTAL ? '<p class="gold">Você encontrou todas as salas. Agora a porta da página inicial brilha só para você.</p>' : ''}<p><a class="more" href="#/">Acordar</a></p></div>`);
+  const c = $('#sala canvas'); if(c){ size(c); c._s = r; loop(c, r); } document.title = r.title + ' · Antessala';
 }
 tally();
 if(HOUR === 3) $('#fmsg').textContent = 'São três da manhã. Não olhe para a porta.';

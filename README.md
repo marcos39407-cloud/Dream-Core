@@ -117,3 +117,9 @@ Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e
 - Janelas com barra de título azul arredondada e botões de minimizar, maximizar e fechar (só o vermelho funciona). Botões e controles no estilo XP.
 - Fundo de céu com nuvens e colina verde. Na página inicial: ícones de área de trabalho, aviso empilhado, escada de pedra até uma porta rachada, olho no céu (clique nele) e porta flutuante.
 - Tirei os elementos de desenho (rostinho, cogumelos) para a cena ficar mais realista. Se quiser algum de volta, é só pedir.
+
+## Imagens e visual (v7.1)
+
+- **Todos os itens têm foto.** As cenas desenhadas em cores chapadas saíram da galeria e dos lugares (o código delas continua no `script.js`). As fotos novas (`escada-ceu`, `janela-quarto`, `baloes-tarde`, `porta-horizonte`, `casa-vovo`, `escola-verao`, `aeroporto`, `sala-espera`, `jardim-baloes`) são recortes e ajustes de cor das suas fotos originais, enquanto não há fotos novas. Para trocar, coloque o arquivo com um nome novo em `assets/images/` e aponte `src` em `content.js`.
+- **Salas escondidas** (`SECRETS`) também usam foto.
+- Página inicial mais sóbria: título em fonte lisa, contador discreto, sem os olhinhos decorativos.

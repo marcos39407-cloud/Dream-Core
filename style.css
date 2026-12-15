@@ -207,3 +207,8 @@ footer small{font-style:normal;margin-left:.4rem}
   html{scroll-behavior:auto}
   .fstar{top:30%}
 }
+
+/* v7.1: página inicial mais sóbria */
+h1{font:400 clamp(1.9rem,4.8vw,3.4rem)/1.1 var(--tbf);letter-spacing:.01em;text-shadow:1px 2px 4px rgba(0,20,90,.55)}
+.whisper{font:italic 400 clamp(.95rem,2.2vw,1.15rem) var(--ui);text-shadow:1px 1px 3px rgba(0,20,90,.7)}
+.counter{font:12px var(--ui);letter-spacing:.04em;opacity:.9;text-shadow:1px 1px 3px rgba(0,20,90,.7)}
