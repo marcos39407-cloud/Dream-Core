@@ -386,7 +386,7 @@ const WARN = ['Sua existência foi salva com sucesso.', 'Você está seguro aqui
 const fitScene = () => $('.scene').setAttribute('viewBox', innerWidth < 700 ? '110 150 780 550' : '0 0 1000 700'); fitScene(); addEventListener('resize', fitScene);
 let wi = 0; $('#warnBox').addEventListener('click', () => { wi = (wi + 1) % WARN.length; $('#warnMsg').textContent = WARN[wi]; sfx(); });
 addEventListener('pointermove', e => { const s = document.documentElement.style; s.setProperty('--ex', (e.clientX / innerWidth * 2 - 1).toFixed(2)); s.setProperty('--ey', (e.clientY / innerHeight * 2 - 1).toFixed(2)); }, { passive:true });
-let sc = 0; $('.smile').addEventListener('click', () => { sfx(); if(++sc % 3 === 0) toast('Tudo bem. Ele só está cansado.'); });
+let sc = 0; $('.skyeye').addEventListener('click', () => { sfx(); if(++sc % 3 === 0) toast('Ele sempre pisca quando alguém olha.'); });
 $('.fdoor').addEventListener('click', () => { sfx(); toast('Essa porta ainda não abre daqui de baixo.'); });
 
 route(true);

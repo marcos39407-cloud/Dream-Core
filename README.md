@@ -110,3 +110,10 @@ Para usar material de outras pessoas sem copiar o arquivo, aponte para a fonte e
 - **`media.js`:** guarda cópias embutidas das imagens e vídeos padrão. Com ele, o site mostra tudo mesmo sem as pastas `assets`. Basta enviar estes 5 arquivos juntos, direto na raiz do repositório: `index.html`, `style.css`, `script.js`, `content.js` e `media.js`.
 - **Vídeo:** os controles ficavam cortados para fora da moldura (parecia tela preta sem botão de play). Isso foi corrigido, e o vídeo mostra a capa até você apertar play.
 - **Arquivos seus:** para usar uma imagem ou vídeo próprio, coloque em `assets/` com um nome novo e aponte em `content.js`. O `media.js` só cobre os nomes padrão.
+
+## Visual (v7): Windows XP
+
+- Barra de tarefas azul com botão "Antessala" verde e menu Iniciar, bandeja com música, efeitos, volume e relógio, e avisos no formato de balão do XP.
+- Janelas com barra de título azul arredondada e botões de minimizar, maximizar e fechar (só o vermelho funciona). Botões e controles no estilo XP.
+- Fundo de céu com nuvens e colina verde. Na página inicial: ícones de área de trabalho, aviso empilhado, escada de pedra até uma porta rachada, olho no céu (clique nele) e porta flutuante.
+- Tirei os elementos de desenho (rostinho, cogumelos) para a cena ficar mais realista. Se quiser algum de volta, é só pedir.
